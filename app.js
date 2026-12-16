@@ -2,8 +2,8 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 /* ---------------- constantes ---------------- */
 const SERVICOS = [
-  ['sites', 'Sites institucionais', '#8B7BFF'],
-  ['landing', 'Landing pages', '#FF5A47'],
+  ['sites', 'Sites institucionais', '#4C7DFF'],
+  ['landing', 'Landing pages', '#FF6A1A'],
   ['identidade', 'Identidade visual', '#FF8FB1'],
   ['posts', 'Posts para Instagram', '#E0A2FF'],
   ['sistemas', 'Sistemas e plataformas', '#5AA9FF'],
@@ -13,16 +13,16 @@ const SERVICOS = [
   ['trafego', 'Tráfego pago', '#FF9F43'],
   ['reels', 'Edição de Reels', '#F368E0'],
   ['automacoes', 'Automações', '#7BE495'],
-  ['manutencao', 'Manutenção e hospedagem', '#A6ABC8'],
+  ['manutencao', 'Manutenção e hospedagem', '#A3ABC6'],
 ];
 const SVC = Object.fromEntries(SERVICOS.map(([id, nome, cor]) => [id, { id, nome, cor }]));
 const STATUS = [
-  ['novo', 'Novo', '#8B7BFF'],
+  ['novo', 'Novo', '#4C7DFF'],
   ['enviado', 'Mensagem enviada', '#5AA9FF'],
   ['respondeu', 'Respondeu', '#FFC24B'],
   ['negociando', 'Negociando', '#FF9F43'],
   ['fechado', 'Fechado', '#3DDC97'],
-  ['perdido', 'Perdido', '#6E7499'],
+  ['perdido', 'Perdido', '#67708F'],
 ];
 const ST = Object.fromEntries(STATUS.map(([id, nome, cor]) => [id, { id, nome, cor }]));
 const VIEWS = { painel: ['Hoje', 'Painel'], leads: ['Prospecção', 'Leads'], funil: ['Pipeline', 'Funil'] };
@@ -44,7 +44,7 @@ const igLink = s => { if (!s) return ''; if (/^https?:/.test(s)) return s; retur
 const fmtPhone = s => { const d = digits(s).replace(/^55(?=\d{10,11}$)/, ''); if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`; if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`; return s || ''; };
 const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
 const fmtDate = iso => { const [y, m, d] = iso.split('-'); return `${d}/${m}`; };
-const svcOf = l => SVC[l.servico] || { id: 'outro', nome: 'Outro', cor: '#A6ABC8' };
+const svcOf = l => SVC[l.servico] || { id: 'outro', nome: 'Outro', cor: '#A3ABC6' };
 const stOf = l => ST[l.status] || ST.novo;
 
 function toast(msg, actLabel, act) {
@@ -177,7 +177,7 @@ function renderLeads() {
   $('#result-count').textContent = `${list.length} ${list.length === 1 ? 'lead' : 'leads'}`;
   $('#clear-filters').hidden = state.svc === 'todos' && state.status === 'todos' && !state.q;
   $('#lead-list').innerHTML = list.length ? list.map(leadCard).join('')
-    : `<div class="empty card" style="grid-column:1/-1"><b>Nenhum lead aqui</b>Ajuste os filtros ou adicione um novo cliente.</div>`;
+    : `<div class="empty card" style="grid-column:1/-1"><img class="empty-polvo" src="img/polvo.webp" alt="" width="660" height="720"><b>Nenhum lead aqui</b>Ajuste os filtros ou adicione um novo cliente.</div>`;
 }
 
 function renderBoard() {
