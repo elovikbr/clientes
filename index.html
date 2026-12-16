@@ -27,6 +27,7 @@
     <a href="#funil" data-view="funil"><svg><use href="#i-board"/></svg>Funil</a>
   </nav>
   <button class="btn btn-coral side-new" data-action="novo"><svg><use href="#i-plus"/></svg>Novo lead</button>
+  <img class="side-polvo" src="img/polvo.webp" alt="" width="660" height="720">
   <div class="side-foot">
     <span class="dot" id="conn-dot"></span><span id="conn-text">Conectando…</span>
   </div>
@@ -34,9 +35,12 @@
 
 <main class="main">
   <header class="top">
-    <div>
-      <p class="eyebrow" id="top-eyebrow">Hoje</p>
-      <h1 id="top-title">Painel</h1>
+    <div class="top-l">
+      <img class="top-polvo" id="top-polvo" src="img/polvo-celular.webp" alt="" width="300" height="300" hidden>
+      <div>
+        <p class="eyebrow" id="top-eyebrow">Hoje</p>
+        <h1 id="top-title">Painel</h1>
+      </div>
     </div>
     <div class="top-actions">
       <label class="search">
@@ -57,8 +61,8 @@
         <img class="kpi-polvo" src="img/polvo.webp" alt="" width="660" height="720" decoding="async">
       </article>
       <article class="kpi"><p>Em conversa</p><strong data-count="conversa">0</strong><span class="kpi-sub">responderam ou negociando</span></article>
-      <article class="kpi"><p>Fechados</p><strong data-count="fechados">0</strong><span class="kpi-sub" id="taxa">0% de conversão</span></article>
-      <article class="kpi"><p>Retornos hoje</p><strong data-count="hoje">0</strong><span class="kpi-sub">follow-ups marcados</span></article>
+      <article class="kpi kpi-deco"><img class="kpi-mini" src="img/polvo-trofeu.webp" alt="" width="300" height="300"><p>Fechados</p><strong data-count="fechados">0</strong><span class="kpi-sub" id="taxa">0% de conversão</span></article>
+      <article class="kpi kpi-deco"><img class="kpi-mini" src="img/polvo-calendario.webp" alt="" width="300" height="300"><p>Retornos hoje</p><strong data-count="hoje">0</strong><span class="kpi-sub">follow-ups marcados</span></article>
     </div>
 
     <div class="grid-2">
@@ -93,6 +97,8 @@
     <div class="board" id="board"></div>
   </section>
 </main>
+
+<div class="party" id="party" hidden><div class="party-card"><img src="img/polvo-trofeu.webp" alt="" width="300" height="300"><b>Fechou negócio!</b><span id="party-name"></span></div></div>
 
 <!-- Navegação mobile -->
 <nav class="tabbar">

@@ -138,7 +138,7 @@ function renderPainel() {
   $('#followups').innerHTML = fu.length ? fu.map(l => {
     const cls = l.proximo_contato < hoje ? 'late' : l.proximo_contato === hoje ? 'today' : '';
     return `<li data-open="${l.id}"><div class="avatar" style="--c:${svcOf(l).cor}">${esc(initials(l.nome))}</div><div class="mi-t"><b>${esc(l.nome)}</b><small>${esc(stOf(l).nome)}</small></div><span class="date ${cls}">${l.proximo_contato === hoje ? 'Hoje' : fmtDate(l.proximo_contato)}</span></li>`;
-  }).join('') : `<li class="empty" style="cursor:default"><div><b>Nada agendado</b>Marque um próximo retorno dentro do lead.</div></li>`;
+  }).join('') : `<li class="empty" style="cursor:default"><div><img class="empty-polvo" src="img/polvo-calendario.webp" alt="" width="300" height="300"><b>Nada agendado</b>Marque um próximo retorno dentro do lead.</div></li>`;
 
   $('#services-grid').innerHTML = SERVICOS.map(([id, nome, cor]) => {
     const ls = L.filter(l => l.servico === id), tot = ls.length, cont = ls.filter(l => l.status !== 'novo').length;
@@ -198,6 +198,7 @@ function go(view) {
   $$('[data-view]').forEach(a => a.classList.toggle('on', a.dataset.view === view));
   $('#top-eyebrow').textContent = view === 'painel' ? new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }) : VIEWS[view][0];
   $('#top-title').textContent = VIEWS[view][1];
+  const tp = $('#top-polvo'); tp.hidden = view === 'painel'; if (view !== 'painel') tp.src = `img/polvo-${view === 'funil' ? 'cartoes' : 'celular'}.webp`;
   document.body.className = 'v-' + view;
   if (location.hash !== '#' + view) history.replaceState(null, '', '#' + view);
   render();
@@ -250,7 +251,16 @@ async function save(e) {
   const { data, error } = await q; btn.disabled = false;
   if (error) return toast('Erro ao salvar: ' + error.message);
   if (state.editing) state.leads = state.leads.map(l => (l.id === data.id ? data : l)); else state.leads.unshift(data);
+  if (row.status === 'fechado' && state.editing?.status !== 'fechado') party(data.nome);
   closeSheet(); render(); toast(state.editing ? 'Lead atualizado' : 'Lead adicionado');
+}
+
+let partyT;
+function party(nome) {
+  const p = $('#party'); $('#party-name').textContent = nome || '';
+  p.hidden = false; p.classList.remove('go'); void p.offsetWidth; p.classList.add('go');
+  clearTimeout(partyT); partyT = setTimeout(() => (p.hidden = true), 2600);
+  p.onclick = () => (p.hidden = true);
 }
 
 async function setStatus(id, status, silent) {
@@ -260,6 +270,7 @@ async function setStatus(id, status, silent) {
   Object.assign(old, patch); render();
   const { error } = await db.from('leads').update(patch).eq('id', id);
   if (error) { old.status = prev; render(); return toast('Erro: ' + error.message); }
+  if (status === 'fechado' && !silent) party(old.nome);
   if (!silent) toast(`Movido para ${ST[status].nome}`, 'Desfazer', () => setStatus(id, prev, true));
 }
 

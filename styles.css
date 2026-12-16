@@ -276,3 +276,24 @@ h2{font:700 18px/1.2 var(--ff);letter-spacing:-.015em}
   .fn-row{grid-template-columns:96px 1fr 30px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- polvos ---------- */
+.top-l{display:flex;align-items:flex-end;gap:14px;min-width:0}
+.top-polvo{width:78px;height:auto;margin-bottom:-6px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));transform-origin:50% 90%;animation:bob 6s ease-in-out infinite}
+.side-polvo{width:120px;height:auto;margin:auto auto -6px;display:block;opacity:.95;filter:drop-shadow(0 12px 18px rgba(0,0,0,.55));transform-origin:50% 90%;animation:bob 7s ease-in-out infinite}
+.side-polvo+.side-foot{margin-top:0}
+.kpi-deco{overflow:hidden}
+.kpi-mini{position:absolute;right:-10px;bottom:-18px;width:84px;height:auto;opacity:.9;pointer-events:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));transition:transform .4s var(--ease)}
+.kpi-deco:hover .kpi-mini{transform:translateY(-4px) rotate(-4deg)}
+.kpi-deco>p,.kpi-deco>strong,.kpi-deco>.kpi-sub{position:relative;z-index:1}
+.party{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);cursor:pointer}
+.party-card{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 44px 30px;min-width:280px;border-radius:var(--r);background:radial-gradient(120% 90% at 50% 0%,rgba(255,106,26,.28),transparent 60%),var(--ab);border:1px solid rgba(255,138,61,.35);box-shadow:0 30px 80px -20px rgba(255,106,26,.45);text-align:center}
+.party-card img{width:230px;height:auto;margin-top:-90px;filter:drop-shadow(0 18px 26px rgba(0,0,0,.6))}
+.party-card b{font:800 30px/1.1 var(--ff);letter-spacing:-.03em}
+.party-card span{color:var(--ne);font-size:14px}
+.party.go .party-card{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.party.go .party-card img{animation:jump 1s .15s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7) translateY(20px)}}
+@keyframes jump{0%{transform:translateY(30px) scale(.8)}60%{transform:translateY(-12px) rotate(4deg)}100%{transform:none}}
+@media (max-width:900px){.top-polvo{width:60px}.kpi-mini{width:74px}}
+@media (prefers-reduced-motion:reduce){.top-polvo,.side-polvo,.party.go .party-card,.party.go .party-card img{animation:none}}
