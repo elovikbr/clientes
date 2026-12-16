@@ -166,6 +166,7 @@ function leadCard(l, i) {
     <div class="lead-tags"><span class="tag" style="--c:${s.cor}">${s.nome}</span>${l.proximo_contato ? `<span class="tag" style="--c:#FFC24B">↻ ${fmtDate(l.proximo_contato)}</span>` : ''}</div>
     <div class="lead-f">
       <a class="btn btn-wa" href="${waLink(l)}" target="_blank" rel="noopener" data-wa="${l.id}"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+      <button class="btn btn-sent ${l.status === 'novo' ? '' : 'on'}" data-sent="${l.id}" aria-pressed="${l.status !== 'novo'}" title="${l.status === 'novo' ? 'Marcar como mensagem enviada' : 'Mensagem já enviada'}"><svg><use href="#i-check"/></svg><span>${l.status === 'novo' ? 'Enviei' : 'Enviada'}</span></button>
       <button class="btn btn-ghost" data-copy="${l.id}" aria-label="Copiar mensagem"><svg><use href="#i-copy"/></svg></button>
       ${l.instagram ? `<a class="btn btn-ghost" href="${esc(igLink(l.instagram))}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>` : ''}
     </div></article>`;
@@ -277,9 +278,10 @@ async function copyMsg(id) {
 
 /* ---------------- eventos ---------------- */
 document.addEventListener('click', e => {
-  const t = e.target.closest('[data-view],[data-action],[data-svc],[data-status],[data-goto-svc],[data-goto-status],[data-copy],[data-wa],[data-pick],[data-open]');
+  const t = e.target.closest('[data-view],[data-action],[data-svc],[data-status],[data-goto-svc],[data-goto-status],[data-copy],[data-wa],[data-sent],[data-pick],[data-open]');
   if (!t) return;
   const d = t.dataset;
+  if (d.sent) { e.preventDefault(); const l = state.leads.find(x => x.id === d.sent); if (!l) return; return setStatus(l.id, l.status === 'novo' ? 'enviado' : l.status === 'enviado' ? 'novo' : l.status); }
   if (d.wa) { const l = state.leads.find(x => x.id === d.wa); if (l?.status === 'novo') setTimeout(() => setStatus(l.id, 'enviado'), 400); return; }
   if (d.view) { e.preventDefault(); return go(d.view); }
   if (d.action === 'novo') return openSheet();

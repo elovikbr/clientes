@@ -163,6 +163,11 @@ h2{font:700 18px/1.2 var(--ff);letter-spacing:-.015em}
 .lead-f{display:flex;gap:8px;margin-top:auto}
 .lead-f .btn{height:38px;font-size:13.5px;padding:0 14px;border-radius:11px}
 .lead-f .btn-wa{flex:1;justify-content:center}
+.btn-sent{background:rgba(255,255,255,.05);border:1px solid var(--line2);color:var(--ne)}
+.btn-sent:hover{color:var(--ink);border-color:rgba(255,106,26,.55);background:rgba(255,106,26,.1)}
+.btn-sent svg{opacity:.55}
+.btn-sent.on{color:#fff;background:linear-gradient(180deg,#FF8A3D,var(--co));border-color:transparent;box-shadow:0 8px 20px -10px rgba(255,106,26,.8)}
+.btn-sent.on svg{opacity:1}
 
 .avatar{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;font:800 15px var(--ff);color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#0A1230));box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .avatar.lg{width:52px;height:52px;border-radius:16px;font-size:19px}
