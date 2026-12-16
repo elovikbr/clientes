@@ -293,9 +293,8 @@ h2{font:700 18px/1.2 var(--ff);letter-spacing:-.015em}
 @media (prefers-reduced-motion:reduce){.top-polvo,.party.go .party-card,.party.go .party-card img{animation:none}}
 
 /* ---------- polvo do cartão principal ---------- */
-.kpi-hero{min-height:176px}
 .kpi-hero>p,.kpi-hero>strong,.kpi-hero>.kpi-sub{position:relative;z-index:1}
-.hero-polvo{position:absolute;right:22px;top:50%;height:150px;width:auto;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:float-polvo 5s ease-in-out infinite}
+.hero-polvo{position:absolute;right:22px;top:50%;height:calc(100% - 18px);max-height:150px;width:auto;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.4));animation:float-polvo 5s ease-in-out infinite}
 @keyframes float-polvo{0%,100%{transform:translateY(-50%) rotate(-2deg)}50%{transform:translateY(calc(-50% - 6px)) rotate(2deg)}}
-@media (max-width:900px){.hero-polvo{height:118px;right:14px}}
+@media (max-width:900px){.hero-polvo{right:14px}}
 @media (prefers-reduced-motion:reduce){.hero-polvo{animation:none}}
