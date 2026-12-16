@@ -1,0 +1,38 @@
+name: Manter Supabase ativo
+
+# O plano grátis do Supabase pausa o projeto após 7 dias sem uso.
+# Este job chama a função ping() a cada 3 dias e registra a data no repositório,
+# o que também impede o GitHub de desligar o agendamento por falta de atividade.
+on:
+  schedule:
+    - cron: '17 11 */3 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ping no Supabase
+        run: |
+          set -e
+          URL=$(grep -oE "https://[a-z0-9]+\.supabase\.co" config.js)
+          KEY=$(grep -oE "sb_publishable_[A-Za-z0-9_-]+" config.js)
+          for i in 1 2 3; do
+            RES=$(curl -s -o /tmp/r -w "%{http_code}" -X POST "$URL/rest/v1/rpc/ping" -H "apikey: $KEY" -H "Content-Type: application/json" -d '{}')
+            [ "$RES" = "200" ] && break
+            sleep 20
+          done
+          cat /tmp/r; echo
+          [ "$RES" = "200" ] || { echo "Ping falhou ($RES)"; exit 1; }
+      - name: Registrar ping
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > ultimo-ping.txt
+          git config user.name "elovik-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ultimo-ping.txt
+          git commit -m "ping $(date -u +%F)" || exit 0
+          git push
