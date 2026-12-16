@@ -338,3 +338,64 @@ const KEY = getKey();
 fillServicos();
 go(location.hash.slice(1).split('&')[0]);
 boot();
+
+/* ---------------- minipolvos andando ---------------- */
+(() => {
+  const POSES = ['polvo', 'polvo-celular', 'polvo-calendario', 'polvo-trofeu', 'polvo-cartoes'];
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const walkers = [];
+  let poseI = Math.floor(Math.random() * POSES.length);
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function track(host) {
+    if (!host) return null;
+    host.classList.add('has-track');
+    const t = document.createElement('div'); t.className = 'track'; host.prepend(t); return t;
+  }
+  function spawn(t, n, min = 38, max = 52) {
+    if (!t) return;
+    for (let i = 0; i < n; i++) {
+      const el = document.createElement('span'); el.className = 'mini';
+      const s = Math.round(rnd(min, max)); el.style.setProperty('--s', s + 'px');
+      const img = new Image(); img.src = `img/${POSES[poseI++ % POSES.length]}.webp`; img.alt = ''; img.decoding = 'async';
+      img.style.animationDelay = `-${rnd(0, .4).toFixed(2)}s`;
+      el.appendChild(img); t.appendChild(el);
+      walkers.push({ el, t, s, x: -1, v: rnd(16, 34) * (Math.random() < .5 ? -1 : 1), pause: rnd(0, 2) });
+    }
+  }
+
+  spawn($('#ground'), 4, 44, 58);
+  spawn(track($('.side-foot')), 2, 36, 46);
+  spawn(track($('#view-painel .kpis')), 2);
+  spawn(track($('#view-painel .grid-2')), 2);
+  spawn(track($$('#view-painel > .card').pop()), 1);
+  spawn(track($('#view-leads .result-line')), 3);
+  spawn(track($('#view-funil')), 3);
+
+  let last = 0, running = false;
+  function tick(now) {
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    for (const w of walkers) {
+      if (!w.t.offsetParent && w.t.id !== 'ground') continue;
+      const W = Math.max(0, w.t.clientWidth - w.s);
+      if (w.x < 0) w.x = rnd(0, W);
+      if (calm) { w.el.classList.add('idle'); w.el.style.transform = `translateX(${w.x}px)`; continue; }
+      if (w.pause > 0) {
+        w.pause -= dt; w.el.classList.add('idle');
+      } else {
+        w.el.classList.remove('idle');
+        w.x += w.v * dt;
+        if (w.x <= 0 || w.x >= W) { w.x = Math.max(0, Math.min(W, w.x)); w.v = -w.v; }
+        const r = Math.random();
+        if (r < .0025) w.pause = rnd(1, 3.5);
+        else if (r < .0035) w.v = -w.v;
+        else if (r < .0042 && !w.el.classList.contains('hop')) { w.el.classList.add('hop'); setTimeout(() => w.el.classList.toggle('hop', false), 560); }
+      }
+      w.el.style.transform = `translateX(${w.x.toFixed(1)}px) scaleX(${w.v < 0 ? -1 : 1})`;
+    }
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !running) { last = performance.now(); running = true; requestAnimationFrame(tick); } });
+  running = true; requestAnimationFrame(tick);
+})();

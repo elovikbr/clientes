@@ -27,7 +27,6 @@
     <a href="#funil" data-view="funil"><svg><use href="#i-board"/></svg>Funil</a>
   </nav>
   <button class="btn btn-coral side-new" data-action="novo"><svg><use href="#i-plus"/></svg>Novo lead</button>
-  <img class="side-polvo" src="img/polvo.webp" alt="" width="660" height="720">
   <div class="side-foot">
     <span class="dot" id="conn-dot"></span><span id="conn-text">Conectando…</span>
   </div>
@@ -58,7 +57,6 @@
         <p>Leads na base</p>
         <strong data-count="total">0</strong>
         <span class="kpi-sub"><b data-count="novos">0</b> esperando a primeira mensagem</span>
-        <img class="kpi-polvo" src="img/polvo.webp" alt="" width="660" height="720" decoding="async">
       </article>
       <article class="kpi"><p>Em conversa</p><strong data-count="conversa">0</strong><span class="kpi-sub">responderam ou negociando</span></article>
       <article class="kpi kpi-deco"><img class="kpi-mini" src="img/polvo-trofeu.webp" alt="" width="300" height="300"><p>Fechados</p><strong data-count="fechados">0</strong><span class="kpi-sub" id="taxa">0% de conversão</span></article>
@@ -99,6 +97,8 @@
 </main>
 
 <div class="party" id="party" hidden><div class="party-card"><img src="img/polvo-trofeu.webp" alt="" width="300" height="300"><b>Fechou negócio!</b><span id="party-name"></span></div></div>
+
+<div class="ground" id="ground" aria-hidden="true"></div>
 
 <!-- Navegação mobile -->
 <nav class="tabbar">
