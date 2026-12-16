@@ -292,20 +292,14 @@ h2{font:700 18px/1.2 var(--ff);letter-spacing:-.015em}
 @media (max-width:900px){.top-polvo{width:60px}.kpi-mini{width:74px}}
 @media (prefers-reduced-motion:reduce){.top-polvo,.party.go .party-card,.party.go .party-card img{animation:none}}
 
-/* ---------- minipolvos andando ---------- */
-.ground{position:fixed;left:calc(var(--side) + 8px);right:16px;bottom:0;height:0;z-index:29;pointer-events:none}
-.track{position:absolute;left:14px;right:14px;top:0;height:0;pointer-events:none;z-index:2}
-.has-track{position:relative}
-.mini{position:absolute;left:0;bottom:-3px;width:var(--s,38px);will-change:transform;pointer-events:none}
-.mini img{display:block;width:100%;height:auto;transform-origin:50% 95%;filter:drop-shadow(0 6px 6px rgba(0,0,0,.55));animation:waddle .42s ease-in-out infinite alternate}
-.mini.idle img{animation:breathe 1.6s ease-in-out infinite}
-.mini.hop img{animation:hop .55s cubic-bezier(.3,1.5,.5,1)}
-@keyframes waddle{from{transform:rotate(-8deg) translateY(0)}to{transform:rotate(8deg) translateY(-3px)}}
-@keyframes breathe{50%{transform:scale(1.05,.95)}}
-@keyframes hop{40%{transform:translateY(-16px) rotate(-6deg)}}
-.side-foot.has-track{margin-top:auto;padding-top:46px}
-@media (max-width:900px){.ground{left:24px;right:24px;bottom:calc(80px + env(safe-area-inset-bottom))}}
+/* ---------- minipolvo do rodapé ---------- */
+.ground{position:fixed;left:calc(var(--side) + 24px);right:32px;bottom:0;height:0;z-index:29;pointer-events:none}
+.mini{position:absolute;left:0;bottom:-2px;width:46px;will-change:transform;pointer-events:none}
+.mini .turn{display:block;transition:transform .7s cubic-bezier(.45,0,.25,1)}
+.mini img{display:block;width:100%;height:auto;transform-origin:50% 100%;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5));animation:glide 2.8s ease-in-out infinite;transition:opacity .4s}
+.mini.idle img{animation:breathe 3.2s ease-in-out infinite}
+.mini.swap img{opacity:0}
+@keyframes glide{0%,100%{transform:rotate(-2.5deg) scale(1,1)}25%{transform:rotate(0) scale(1.03,.97)}50%{transform:rotate(2.5deg) scale(1,1)}75%{transform:rotate(0) scale(.98,1.02)}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+@media (max-width:900px){.ground{left:28px;right:28px;bottom:calc(80px + env(safe-area-inset-bottom))}.mini{width:40px}}
 @media (prefers-reduced-motion:reduce){.mini img,.mini.idle img{animation:none}}
-.side-foot.has-track .track{top:auto;bottom:22px;left:0;right:0}
-.result-line.has-track{min-height:56px;align-items:flex-end}
-.result-line.has-track .track{top:auto;bottom:-10px;left:130px;right:10px}
